@@ -9,8 +9,8 @@ use config.nu *
 export def init-runtime [
     script_name: string,
     --config-file (-c): string,
-    --verbose (-v): bool = false,
-    --quiet (-q): bool = false
+    --verbose (-v),
+    --quiet (-q)
 ] {
     # Initialize CLI
     let cli_ctx = (init $script_name --verbose=$verbose --quiet=$quiet)
@@ -56,7 +56,7 @@ export def safe-execute [
 }
 
 # Graceful shutdown
-export def shutdown [ctx: record, --success: bool = true] {
+export def shutdown [ctx: record, --success] {
     let duration = ((date now) - $ctx.start_time)
 
     if $success {

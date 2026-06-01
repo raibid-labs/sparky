@@ -10,8 +10,8 @@ def main [
     --mode: string = "daily",        # Collection mode: daily, weekly, monthly
     --date: string,                  # Specific date (YYYY-MM-DD)
     --config: string,                # Config file path
-    --verbose (-v): bool = false,    # Verbose output
-    --quiet (-q): bool = false       # Quiet mode
+    --verbose (-v),                  # Verbose output
+    --quiet (-q)                     # Quiet mode
 ] {
     # Initialize runtime
     let ctx = (init-runtime "sparky-collect" --config-file $config --verbose=$verbose --quiet=$quiet)

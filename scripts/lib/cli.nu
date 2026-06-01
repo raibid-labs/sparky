@@ -5,8 +5,8 @@
 # Initialize CLI with standard logging and configuration
 export def init [
     script_name: string,
-    --verbose (-v): bool = false,
-    --quiet (-q): bool = false
+    --verbose (-v),
+    --quiet (-q)
 ] {
     let log_level = if $verbose {
         "debug"
@@ -126,7 +126,7 @@ export def parse-common-opts [args: record] {
 # Display script header
 export def print-header [title: string, version?: string] {
     let header_width = 60
-    let border = ("=" | str repeat $header_width)
+    let border = ("" | fill --character "=" --width $header_width)
 
     print $border
     print $"  ($title)"
