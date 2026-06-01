@@ -92,9 +92,8 @@ export def validate-config [config: record] {
     for path_name in ["data_raw", "data_processed", "output"] {
         let path_value = ($config.paths | get $path_name)
         if not ($path_value | path exists) {
-            try {
-                mkdir $path_value
-            } catch {
+            let mkdir_ok = (try { mkdir $path_value; true } catch { false })
+            if not $mkdir_ok {
                 $errors = ($errors | append $"Cannot create path: ($path_value)")
             }
         }
